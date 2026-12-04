@@ -8,6 +8,9 @@
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -19,16 +22,22 @@
             </ul>
 
             <ul>
-                  <li><a href="{{ url_for('index') }}">Home</a></li>
-                 <li><a href="{{ url_for('menu') }}">Menu</a></li>
-                 <li><a href="{{ url_for('place_order') }}">Place Order</a></li>
-                 <li><a href="{{ url_for('kitchen') }}">Kitchen</a></li>
-                 <li><a href="{{ url_for('orders') }}">Order History</a></li>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('menu') }}">Menu</a></li>
+                <li><a href="{{ url_for('place_order') }}">Place Order</a></li>
+                <li><a href="{{ url_for('kitchen') }}">Kitchen</a></li>
+                <li><a href="{{ url_for('orders') }}">Order History</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="container">
+
+        {% for message in get_flashed_messages() %}
+            <article class="flash-message">
+                {{ message }}
+            </article>
+        {% endfor %}
 
         {% block content %}
         {% endblock %}

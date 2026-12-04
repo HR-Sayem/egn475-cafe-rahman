@@ -6,15 +6,21 @@
 
 <h1>Place an Order</h1>
 
-<form>
+{% if error %}
+<p role="alert">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
     <label for="customer">Customer Name</label>
-    <input type="text" id="customer" name="customer"
-           placeholder="Enter your name">
+    <input type="text" id="customer" name="customer_name"
+           value="{{ customer_name }}"
+           placeholder="Enter your name" required>
 
     <label for="item">Select Menu Item</label>
-    <select id="item" name="item">
+    <select id="item" name="item" required>
         {% for item in items %}
-        <option value="{{ item.id }}">
+        <option value="{{ item.id }}"
+                {% if item.id == selected_item %}selected{% endif %}>
             {{ item.name }} - ${{ "%.2f"|format(item.price_cents / 100) }}
         </option>
         {% endfor %}
@@ -22,9 +28,9 @@
 
     <label for="quantity">Quantity</label>
     <input type="number" id="quantity" name="quantity"
-           min="1" value="1">
+           min="1" value="{{ quantity }}" required>
 
-    <button type="button">Place Order</button>
+    <button type="submit">Place Order</button>
 </form>
 
 {% endblock %}

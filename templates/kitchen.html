@@ -8,15 +8,46 @@
 
 <p>View current customer orders and their status.</p>
 
+<nav aria-label="Filter orders">
+    {% for status in statuses %}
+    <a href="{{ url_for('kitchen', status=status) }}"
+       {% if status == selected_status %}aria-current="page"{% endif %}>
+        {{ status }}
+    </a>
+    {% endfor %}
+</nav>
+
 {% for order in orders %}
 <article>
     <h3>Order #{{ order.id }}</h3>
 
-    <p><strong>Customer:</strong> {{ order.customer }}</p>
+    <p><strong>Customer:</strong> {{ order.customer_name }}</p>
 
-    <p><strong>Item:</strong> {{ order["items"] }}</p>
+    <p><strong>Items:</strong> {{ order.items or "No items" }}</p>
+    <p><strong>Order time:</strong> <time>{{ order.created_at }}</time></p>
     <p><strong>Status:</strong> {{ order.status }}</p>
+
+    {% if order.status == "Received" %}
+    <form method="post" action="{{ url_for('update_order_status', order_id=order.id) }}">
+        <input type="hidden" name="status" value="Preparing">
+        <input type="hidden" name="filter" value="{{ selected_status }}">
+        <button type="submit">Start Preparing</button>
+    </form>
+    {% elif order.status == "Preparing" %}
+    <form method="post" action="{{ url_for('update_order_status', order_id=order.id) }}"><input type="hidden" name="status" value="Ready">
+        <input type="hidden" name="filter" value="{{ selected_status }}">
+        <button type="submit">Mark Ready</button>
+    </form>
+    {% elif order.status == "Ready" %}
+    <form method="post" action="{{ url_for('update_order_status', order_id=order.id) }}">
+         <input type="hidden" name="status" value="Picked Up">
+         <input type="hidden" name="filter" value="{{ selected_status }}">
+         <button type="submit">Mark Picked Up</button>
+    </form>
+    {% endif %}
 </article>
+{% else %}
+<p>No orders found for this filter.</p>
 {% endfor %}
 
 {% endblock %}

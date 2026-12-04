@@ -1,0 +1,54 @@
+/* Main layout */
+main.container {
+    max-width: 1500px;
+    width: 95%;
+}
+
+/* Menu grid */
+.grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* Menu cards */
+.grid article {
+    padding: 25px;
+    min-width: 0;
+    border-radius: 14px;
+    background: #1c2230;
+    border: 1px solid #30394b;
+}
+
+/* Menu item names */
+.grid article h3 {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    min-height: 3em;
+}
+
+/* Card spacing */
+.grid article p {
+    margin-bottom: 18px;
+}
+
+/* Links */
+.grid article a {
+    display: inline-block;
+    margin: 6px 10px 6px 0;
+}
+
+/* Smaller screens */
+@media (max-width: 1000px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+}

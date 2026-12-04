@@ -12,12 +12,16 @@
 <article>
     <h3>Order #{{ order.id }}</h3>
 
-    <p><strong>Customer:</strong> {{ order.customer }}</p>
+    <p><strong>Customer:</strong> {{ order.customer_name }}</p>
+
+    <p><strong>Items:</strong> {{ order.items }}</p>
 
     <p><strong>Total:</strong> ${{ "%.2f"|format(order.total_cents / 100) }}</p>
 
     <p><strong>Status:</strong> {{ order.status }}</p>
 </article>
+{% else %}
+<p>No orders have been placed yet.</p>
 {% endfor %}
 
 {% endblock %}
