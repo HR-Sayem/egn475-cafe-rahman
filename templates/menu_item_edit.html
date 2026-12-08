@@ -22,13 +22,24 @@
     >
 
     <label for="category">Category</label>
-    <input
-        id="category"
-        name="category"
-        type="text"
-        value="{{ category if category is defined else item['category'] }}"
-        required
-    >
+
+    <select id="category" name="category" required>
+    {% set current_category = category if category is defined else item['category'] %}
+
+    <option value="">Select a category</option>
+
+    <option value="Food" {% if current_category == "Food" %}selected{% endif %}>
+        Food
+    </option>
+
+    <option value="Drinks" {% if current_category == "Drinks" %}selected{% endif %}>
+        Drinks
+    </option>
+
+    <option value="Bakery" {% if current_category == "Bakery" %}selected{% endif %}>
+        Bakery
+    </option>
+    </select>
 
     <label for="price">Price ($)</label>
     <input

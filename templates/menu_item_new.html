@@ -15,8 +15,21 @@
     <input id="name" name="name" type="text" value="{{ name }}" required>
 
     <label for="category">Category</label>
-    <input id="category" name="category" type="text" value="{{ category }}" required>
+    <select id="category" name="category" required>
+      <option value="">Select a category</option>
 
+      <option value="Food" {% if category == "Food" %}selected{% endif %}>
+        Food
+      </option>
+
+      <option value="Drinks" {% if category == "Drinks" %}selected{% endif %}>
+        Drinks
+      </option>
+
+      <option value="Bakery" {% if category == "Bakery" %}selected{% endif %}>
+        Bakery
+      </option>
+    </select>
     <label for="price">Price ($)</label>
     <input id="price" name="price" type="number" min="0" step="0.01"
            value="{{ price }}" required>
