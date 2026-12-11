@@ -4,13 +4,17 @@
 
 ### Project Choice
 
-**Option A: Café Calle Ocho - Little Havana**
+**Option A: Café Calle Ocho – Little Havana**
 
-I chose Café Calle Ocho because a simple ordering system can help customers order Cuban food and drinks without waiting in long lines. It can also help kitchen staff organize incoming orders and track their progress.
+I chose Café Calle Ocho because a simple online ordering system can help customers order Cuban food and drinks more conveniently. It can also help kitchen staff organize incoming orders and track their progress.
 
 ### Problem Statement
 
-Café Calle Ocho currently handles customer orders through direct communication with café staff, which can make it difficult to organize orders and track their progress. This causes delays, confusion, and unnecessary waiting for customers and kitchen staff. Our prototype will provide an online menu and ordering system where customers can select items, submit pickup orders, and view order statuses. Kitchen staff will be able to manage orders through received, preparing, ready, and picked up statuses so that the café can organize orders more efficiently and provide a better customer experience.
+Café Calle Ocho handles customer orders through direct communication with café staff, which can make it difficult to organize orders and track their progress. This can cause delays, confusion, and unnecessary waiting.
+
+Our prototype provides an online menu and ordering system where customers can browse menu items, select quantities, and submit pickup orders. Kitchen staff can manage incoming orders through different statuses: Received, Preparing, Ready, and Picked Up.
+
+The system aims to improve order organization, reduce confusion, and provide a better customer experience.
 
 ### Target Users
 
@@ -19,17 +23,15 @@ Café Calle Ocho currently handles customer orders through direct communication 
 **Role:** Local resident and regular café customer.
 
 **Main Goals:**
-
-* Browse Cuban food and drinks.
-* Check prices before ordering.
-* Place pickup orders quickly.
-* Know when an order is ready.
+- Browse Cuban food and drinks.
+- Check prices before ordering.
+- Place pickup orders conveniently.
+- Have orders prepared efficiently.
 
 **Frustrations:**
-
-* Waiting in long lines.
-* Asking staff about menu items and prices.
-* Not knowing when an order will be ready.
+- Waiting in long lines.
+- Asking staff about menu items and prices.
+- Not knowing the progress of an order.
 
 **Technology Comfort:** High. Uses a smartphone regularly.
 
@@ -40,17 +42,15 @@ Café Calle Ocho currently handles customer orders through direct communication 
 **Role:** Kitchen staff member.
 
 **Main Goals:**
-
-* See incoming orders in one place.
-* Know which orders need preparation.
-* Update order statuses quickly.
-* Avoid missing or mixing up orders.
+- See incoming orders in one place.
+- Know which orders need preparation.
+- Update order statuses quickly.
+- Avoid missing or mixing up orders.
 
 **Frustrations:**
-
-* Managing several orders during busy hours.
-* Confusion about which order came first.
-* Difficulty tracking pending and completed orders.
+- Managing several orders during busy hours.
+- Confusion about which order came first.
+- Difficulty tracking pending and completed orders.
 
 **Technology Comfort:** Moderate to high. Comfortable using a computer or tablet.
 
@@ -58,13 +58,15 @@ Café Calle Ocho currently handles customer orders through direct communication 
 
 ### Must-Have Features
 
-1. Display a menu with categories, item names, prices, and descriptions.
-2. Allow customers to select items and quantities.
-3. Allow customers to review their order and total price.
-4. Collect the customer's name and phone number.
-5. Submit pickup orders without scheduled pickup times.
+1. Display a menu with categories, item names, and prices.
+2. Allow customers to select menu items and quantities.
+3. Collect the customer's name when placing an order.
+4. Submit customer pickup orders.
+5. Provide user registration and login functionality.
 6. Display incoming orders on a kitchen management board.
-7. Allow kitchen staff to update order statuses and view order history.
+7. Allow kitchen staff to update order statuses.
+8. Display order history, including completed orders and total prices.
+9. Allow staff to manage menu items, including adding, editing, and deleting items.
 
 ### Out of Scope
 
@@ -73,5 +75,19 @@ The following features are not included in this prototype:
 1. Online payment or credit card processing.
 2. Home delivery services.
 3. SMS or email order notifications.
-4. Customer accounts and password registration.
+4. Scheduled pickup times.
 5. Loyalty points, rewards, or discount programs.
+
+### Technologies Used
+
+- Python
+- Flask
+- SQLite
+- HTML
+- CSS
+- Jinja2 Templates
+- Werkzeug Password Hashing
+
+### Project Location
+
+Café Calle Ocho – Little Havana, Miami, Florida.

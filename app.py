@@ -1,18 +1,139 @@
 # Import the Flask class to create our web application.
 import os
+import functools
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from sqlite3 import IntegrityError
 
 import db
 from db import get_db
-from flask import Flask, abort, redirect, render_template, request, url_for, flash
 
+from flask import (
+    Flask, abort, redirect, render_template,
+    request, url_for, flash, session, g
+)
+
+from werkzeug.security import (
+    generate_password_hash,
+    check_password_hash
+)
 # Create the Flask application using this file's name.
 app = Flask(__name__)
-app.secret_key = "cafe-calle-ocho-secret-key"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev")
 app.config["DATABASE"] = os.path.join(app.instance_path, "cafe.sqlite")
 os.makedirs(app.instance_path, exist_ok=True)
 db.init_app(app)
+# Load the currently logged-in user.
+@app.before_request
+def load_logged_in_user():
+    user_id = session.get("user_id")
 
+    if user_id is None:
+        g.user = None
+    else:
+        g.user = get_db().execute(
+            "SELECT * FROM users WHERE id = ?",
+            (user_id,)
+        ).fetchone()
+
+
+# Require users to log in.
+def login_required(view):
+    @functools.wraps(view)
+    def wrapped_view(**kwargs):
+        if g.user is None:
+            return redirect(url_for("login"))
+
+        return view(**kwargs)
+
+    return wrapped_view
+
+
+# Allow only staff members.
+def staff_required(view):
+    @functools.wraps(view)
+    def wrapped_view(**kwargs):
+        if g.user["role"] != "staff":
+            abort(403)
+
+        return view(**kwargs)
+
+    return wrapped_view
+
+
+# User registration
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        error = None
+
+        if not username:
+            error = "Username is required."
+        elif len(username) > 50:
+            error = "Username cannot exceed 50 characters."
+        elif len(password) < 8:
+            error = "Password must be at least 8 characters."
+
+        if error is None:
+            try:
+                connection = get_db()
+
+                connection.execute(
+                    """
+                    INSERT INTO users (username, password_hash, role)
+                    VALUES (?, ?, 'customer')
+                    """,
+                    (username, generate_password_hash(password))
+                )
+
+                connection.commit()
+
+            except IntegrityError:
+                error = "That username is taken."
+
+            else:
+                flash("Registration successful! Please log in.")
+                return redirect(url_for("login"))
+
+        flash(error)
+
+    return render_template("register.html")
+
+
+# User login
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        user = get_db().execute(
+            "SELECT * FROM users WHERE username = ?",
+            (username,)
+        ).fetchone()
+
+        if user is None or not check_password_hash(
+            user["password_hash"], password
+        ):
+            flash("Incorrect username or password.")
+        else:
+            session.clear()
+            session["user_id"] = user["id"]
+
+            flash("You are now logged in!")
+            return redirect(url_for("index"))
+
+    return render_template("login.html")
+
+
+# User logout
+@app.post("/logout")
+def logout():
+    session.clear()
+    flash("You have been logged out.")
+    return redirect(url_for("index"))
 # Sample menu items
 SAMPLE_ITEMS = [
     {
@@ -129,6 +250,8 @@ def item_detail(item_id: int):
 
 # Staff menu item form
 @app.route("/admin/menu/new", methods=["GET", "POST"])
+@login_required
+@staff_required
 def new_menu_item():
     if request.method == "POST":
         name = request.form.get("name", "").strip()
@@ -208,6 +331,8 @@ def validate_menu_item(form):
 
     return errors
 @app.route("/admin/menu/<int:item_id>/edit", methods=["GET", "POST"])
+@login_required
+@staff_required
 def edit_menu_item(item_id):
     connection = get_db()
 
@@ -325,8 +450,8 @@ def place_order():
 
         try:
             quantity = int(quantity_value)
-            if quantity < 1:
-                error = error or "Quantity must be at least 1."
+            if quantity < 1 or quantity > 10:
+               error = "Quantity must be between 1 and 10."
         except ValueError:
             error = error or "Enter a valid quantity."
 
@@ -379,6 +504,8 @@ def place_order():
     )
 # Kitchen board page
 @app.get("/kitchen")
+@login_required
+@staff_required
 def kitchen():
     statuses = ("All", "Received", "Preparing", "Ready", "Picked Up")
     selected_status = request.args.get("status", "All")
@@ -398,7 +525,7 @@ def kitchen():
         LEFT JOIN menu_items AS mi ON mi.id = oi.menu_item_id
         WHERE (? = 'All' OR o.status = ?)
         GROUP BY o.id, o.customer_name, o.created_at, o.status
-        ORDER BY o.created_at DESC, o.id DESC
+        ORDER BY o.created_at ASC, o.id ASC
         """,
         (selected_status, selected_status),
     ).fetchall()
@@ -410,6 +537,8 @@ def kitchen():
     )
 
 @app.post("/kitchen/<int:order_id>/status")
+@login_required
+@staff_required
 def update_order_status(order_id):
     allowed_transitions = {
     "Received": "Preparing",
@@ -445,23 +574,46 @@ def update_order_status(order_id):
     return redirect(url_for("kitchen", status=selected_status))
 # Order history page
 @app.get("/orders")
+@login_required
 def orders():
-    order_rows = get_db().execute(
-        """
-        SELECT
-            o.id,
-            o.customer_name,
-            o.status,
-            GROUP_CONCAT(mi.name || ' x ' || oi.quantity, ', ') AS items,
-            SUM(mi.price_cents * oi.quantity) AS total_cents
-        FROM orders AS o
-        JOIN order_items AS oi ON oi.order_id = o.id
-        JOIN menu_items AS mi ON mi.id = oi.menu_item_id
-        GROUP BY o.id, o.customer_name, o.status, o.created_at
-        ORDER BY o.created_at DESC, o.id DESC
-        """
-    ).fetchall()
-    return render_template(
-        "orders.html",
-        orders=order_rows
-    )
+    if g.user["role"] == "staff":
+        order_rows = get_db().execute(
+            """
+            SELECT
+                o.id,
+                o.customer_name,
+                o.status,
+                GROUP_CONCAT(
+                    mi.name || ' x ' || oi.quantity, ', '
+                ) AS items,
+                SUM(mi.price_cents * oi.quantity) AS total_cents
+            FROM orders AS o
+            JOIN order_items AS oi ON oi.order_id = o.id
+            JOIN menu_items AS mi ON mi.id = oi.menu_item_id
+            GROUP BY o.id, o.customer_name, o.status, o.created_at
+            ORDER BY o.created_at DESC, o.id DESC
+            """
+        ).fetchall()
+
+    else:
+        order_rows = get_db().execute(
+            """
+            SELECT
+                o.id,
+                o.customer_name,
+                o.status,
+                GROUP_CONCAT(
+                    mi.name || ' x ' || oi.quantity, ', '
+                ) AS items,
+                SUM(mi.price_cents * oi.quantity) AS total_cents
+            FROM orders AS o
+            JOIN order_items AS oi ON oi.order_id = o.id
+            JOIN menu_items AS mi ON mi.id = oi.menu_item_id
+            WHERE o.user_id = ?
+            GROUP BY o.id, o.customer_name, o.status, o.created_at
+            ORDER BY o.created_at DESC, o.id DESC
+            """,
+            (g.user["id"],)
+        ).fetchall()
+
+    return render_template("orders.html", orders=order_rows)

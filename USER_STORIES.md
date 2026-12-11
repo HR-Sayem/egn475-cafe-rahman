@@ -15,17 +15,18 @@
   - Given I have added food items to my order, when I open my order summary, then I can see each item's price, quantity, and the total price.
   - Given My order contains no food items, when I open my order summary, then The total price shows zero and I see a message asking me to add items.
 
-5. **[MUST]** As a cafe customer, I want to enter my name and phone number for pickup, so that the cafe staff can identify my order when I arrive.
-  - Given I have added food items to my order, when I enter my name and a valid 10-digit US phone number, then my pickup information is saved with my order.
-  - Given I am entering my pickup information, when I leave the name or phone number empty, then The website shows an error message and does not accept the information.
+5. **[MUST]** As a cafe customer, I want to enter my name when placing a pickup order, so that cafe staff can identify my order.
+
+  - Given I am placing an order, when I enter my name, then my name is saved with the order.
+  - Given I am entering my customer information, when I leave the name empty, then the website shows an error message and does not accept the order.
 
 6. **[MUST]** As a kitchen staff member, I want to view all incoming customer orders, so that I can prepare customer orders in the order they were received.
-  - Given A customer has placed an order, when I open the kitchen order board, then I can see incoming orders with their items, quantities, and pickup names, listed from oldest to newest.
+  - Given a customer has placed an order, when I open the kitchen order board, then I can see incoming orders with their items, quantities, and customer names, listed from newest to oldest.
   - Given No customer orders have been placed, when I open the kitchen order board, then I see a message saying there are no incoming orders.
 
-7. **[MUST]** As a kitchen staff member, I want to update an order's preparation status, so that customers can know when their food is being prepared or ready for pickup.
-  - Given A customer order has been received, when I mark the order as preparing or ready for pickup, then the updated status appears on both the kitchen board and the customer's order status page.
-  - Given I am not logged in as a kitchen staff member, when I try to update an order status, then The website denies access and shows an error message.
+7. **[MUST]** As a kitchen staff member, I clarified the order status lifecycle using the actual statuses implemented in the prototype.
+  - Given a customer order has been received, when I update the order status to Preparing, Ready, or Picked Up, then the updated status appears on the kitchen board and in order history.
+  - Given I am not logged in as a kitchen staff member, when I try to update an order status, then the website denies access and shows an error message.
 
 8. **[SHOULD]** As a cafe customer, I want to receive a confirmation after placing my order, so that I know my order was successfully submitted.
   - Given I have entered valid pickup information and selected food items, when I successfully place my order, then I see an order confirmation with my order number and pickup details.
@@ -40,14 +41,14 @@ Here are my user stories for a Flask prototype. Check each one against INVEST an
 
 | Story | Copilot Feedback | Decision | Reason |
 |---|---|---|---|
-| 1 | No clear size or testability problem. | Accepted | No changes were necessary. |
-| 2 | The goal was subjective and unavailable-item behavior went beyond the story. | Accepted | I clarified the goal and separated viewing details from ordering behavior. |
-| 3 | Maximum quantity was not specified. | Accepted | I specified a maximum quantity of 10. |
-| 4 | Currency rounding, taxes, and fees were unspecified. | Rejected | The prototype focuses on item prices and total price without taxes or additional fees. |
-| 5 | Valid phone number was undefined. | Accepted | I specified a valid 10-digit US phone number. |
-| 6 | Incoming orders and correct order were ambiguous. | Accepted | I specified that orders appear from oldest to newest with items, quantities, and pickup names. |
-| 7 | Customer status visibility and order status lifecycle were unclear. | Accepted | I added customer status visibility and the Ready for Pickup status. |
-| 8 | Order submission failure and error messages were not specific. | Accepted | I specified a server error and an example error message. |
+| 1 | Menu availability and category behavior could be clearer. | Accepted | I will clarify how unavailable items and menu categories behave. |
+| 2 | Availability rules and access to unavailable item details are unclear. | Accepted | I will clarify the availability behavior for food and drink items. |
+| 3 | Invalid whitespace, decimal values, and quantity changes need clearer rules. | Accepted | I will clarify quantity validation rules. |
+| 4 | Total price calculation and currency rounding rules are incomplete. | Rejected | The prototype focuses on basic item prices and totals without additional fees or taxes. |
+| 5 | Name validation does not define whitespace or excessively long names. | Accepted | I will clarify the name validation requirements. |
+| 6 | Incoming orders and timestamp ordering need clearer rules. | Accepted | I will clarify the order display and sorting behavior. |
+| 7 | The story combines status updates, authorization, kitchen board, and order history. | Accepted | I will consider separating these responsibilities into smaller stories. |
+| 8 | Confirmation behavior after refreshing or retrying an order needs clarification. | Accepted | I will clarify the confirmation behavior after successful and unsuccessful submissions. |
 # Assignment Questions
 
 ## 1. Which story did you split into smaller stories, and why?
