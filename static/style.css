@@ -52,3 +52,37 @@ main.container {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* Order Status Visibility - Fix #2 */
+
+.order-status {
+    margin: 12px 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.status-received {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-preparing {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.status-ready {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-picked-up {
+    background-color: #e2e3e5;
+    color: #41464b;
+}

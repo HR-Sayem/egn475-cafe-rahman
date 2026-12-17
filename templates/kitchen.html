@@ -24,8 +24,15 @@
     <p><strong>Customer:</strong> {{ order.customer_name }}</p>
 
     <p><strong>Items:</strong> {{ order.items or "No items" }}</p>
+
     <p><strong>Order time:</strong> <time>{{ order.created_at }}</time></p>
-    <p><strong>Status:</strong> {{ order.status }}</p>
+
+    <p class="order-status">
+        <strong>Status:</strong>
+        <span class="status-badge status-{{ order.status|lower|replace(' ', '-') }}">
+            {{ order.status }}
+        </span>
+    </p>
 
     {% if order.status == "Received" %}
     <form method="post" action="{{ url_for('update_order_status', order_id=order.id) }}">
@@ -33,19 +40,24 @@
         <input type="hidden" name="filter" value="{{ selected_status }}">
         <button type="submit">Start Preparing</button>
     </form>
+
     {% elif order.status == "Preparing" %}
-    <form method="post" action="{{ url_for('update_order_status', order_id=order.id) }}"><input type="hidden" name="status" value="Ready">
+    <form method="post" action="{{ url_for('update_order_status', order_id=order.id) }}">
+        <input type="hidden" name="status" value="Ready">
         <input type="hidden" name="filter" value="{{ selected_status }}">
         <button type="submit">Mark Ready</button>
     </form>
+
     {% elif order.status == "Ready" %}
     <form method="post" action="{{ url_for('update_order_status', order_id=order.id) }}">
-         <input type="hidden" name="status" value="Picked Up">
-         <input type="hidden" name="filter" value="{{ selected_status }}">
-         <button type="submit">Mark Picked Up</button>
+        <input type="hidden" name="status" value="Picked Up">
+        <input type="hidden" name="filter" value="{{ selected_status }}">
+        <button type="submit">Mark Picked Up</button>
     </form>
     {% endif %}
+
 </article>
+
 {% else %}
 <p>No orders found for this filter.</p>
 {% endfor %}
