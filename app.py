@@ -639,7 +639,13 @@ def kitchen():
             o.customer_name,
             o.created_at,
             o.status
-        ORDER BY o.created_at DESC, o.id DESC
+        ORDER BY
+            CASE
+                WHEN o.status IN ('Received', 'Preparing', 'Ready') THEN 0
+                ELSE 1
+             END ASC,
+             o.created_at ASC,
+              o.id ASC
         """,
         (selected_status, selected_status)
     ).fetchall()
