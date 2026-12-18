@@ -510,6 +510,7 @@ def place_order():
 
     if request.method == "POST":
 
+        customer_name = request.form.get("customer_name", "").strip()
         item_value = request.form.get("item", "").strip()
         quantity_value = request.form.get("quantity", "").strip()
 
@@ -563,7 +564,7 @@ def place_order():
             """,
             (
                 g.user["id"],
-                g.user["username"],
+                customer_name,
                 "Received"
             )
         )

@@ -7,13 +7,14 @@ def test_home_page_loads(client):
     assert response.status_code == 200
 
 
-# HAPPY-PATH TEST 2: Customer can place an order.
-def test_customer_can_place_order(client, login):
+# HAPPY-PATH TEST 2: Customer can place an order and save their name.
+def test_customer_can_place_order(client, login, app):
     login()
 
     response = client.post(
         "/order/new",
         data={
+            "customer_name": "Sayem",
             "item": "1",
             "quantity": "2"
         }
@@ -21,6 +22,16 @@ def test_customer_can_place_order(client, login):
 
     assert response.status_code == 302
     assert "/orders" in response.location
+
+    connection = sqlite3.connect(app.config["DATABASE"])
+    order = connection.execute(
+        "SELECT customer_name FROM orders WHERE customer_name = ?",
+        ("Sayem",)
+    ).fetchone()
+    connection.close()
+
+    assert order is not None
+    assert order[0] == "Sayem"
 
 
 # HAPPY-PATH TEST 3: Staff can access the kitchen board.
