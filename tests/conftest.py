@@ -1,6 +1,6 @@
 import sqlite3
-import pytest
 
+import pytest
 from werkzeug.security import generate_password_hash
 
 
@@ -8,32 +8,22 @@ from werkzeug.security import generate_password_hash
 def app(tmp_path):
     from app import app as flask_app
 
-    # Create a separate temporary database for testing.
     database_path = tmp_path / "test.sqlite"
-
     connection = sqlite3.connect(database_path)
 
-    # Create tables and insert sample menu data.
-    with open("schema.sql", "r", encoding="utf-8") as file:
-        connection.executescript(file.read())
+    with open("schema.sql", "r", encoding="utf-8") as schema_file:
+        connection.executescript(schema_file.read())
 
-    # Give the sample customer a working password.
-    connection.execute(
-        "UPDATE users SET password_hash = ? WHERE username = ?",
-        (generate_password_hash("Customer12345"), "john")
-    )
-
-    # Add a staff account.
-    connection.execute(
+    # Create the same demo roles used by the application tests.
+    connection.executemany(
         """
         INSERT INTO users (username, password_hash, role)
         VALUES (?, ?, ?)
         """,
-        (
-            "staff",
-            generate_password_hash("Staff12345"),
-            "staff"
-        )
+        [
+            ("john", generate_password_hash("Customer12345"), "customer"),
+            ("staff", generate_password_hash("Staff12345"), "staff"),
+        ]
     )
 
     connection.commit()
@@ -58,10 +48,7 @@ def login(client):
     def _login(username="john", password="Customer12345"):
         return client.post(
             "/login",
-            data={
-                "username": username,
-                "password": password
-            },
+            data={"username": username, "password": password},
             follow_redirects=True
         )
 
