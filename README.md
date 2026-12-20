@@ -1,93 +1,135 @@
 # Café Calle Ocho
 
-## EGN 475 Flask Prototyping Project
+A Flask and SQLite pickup-order prototype for a small Cuban café in Little Havana, Miami. Customers can browse the menu and place pickup orders; staff can manage menu items and update order progress.
 
-### Project Choice
+## Live application
 
-**Option A: Café Calle Ocho – Little Havana**
+**PythonAnywhere URL:** TO BE ADDED AFTER DEPLOYMENT
 
-I chose Café Calle Ocho because a simple online ordering system can help customers order Cuban food and drinks more conveniently. It can also help kitchen staff organize incoming orders and track their progress.
+The application has not yet been confirmed live. Add the exact public URL after creating and testing the PythonAnywhere web app.
 
-### Problem Statement
+## Project option and target users
 
-Café Calle Ocho handles customer orders through direct communication with café staff, which can make it difficult to organize orders and track their progress. This can cause delays, confusion, and unnecessary waiting.
+**Option A: Café Calle Ocho**
 
-Our prototype provides an online menu and ordering system where customers can browse menu items, select quantities, and submit pickup orders. Kitchen staff can manage incoming orders through different statuses: Received, Preparing, Ready, and Picked Up.
+- **Customer:** Carlos Martinez, a local resident who wants to check the menu and place a pickup order before arriving.
+- **Kitchen staff:** Maria Rodriguez, who needs to review incoming orders and keep preparation statuses accurate.
 
-The system aims to improve order organization, reduce confusion, and provide a better customer experience.
+## Features
 
-### Target Users
+- Customer registration, login, and logout.
+- Menu with categories, prices, and item availability.
+- Customer pickup ordering with quantity validation.
+- Customer order history.
+- Staff-only kitchen board with Received, Preparing, Ready, and Picked Up statuses.
+- Staff-only menu administration: add, edit, and remove items.
+- SQLite persistence and password hashing.
 
-#### Persona 1: Carlos Martinez
+## Screenshots
 
-**Role:** Local resident and regular café customer.
+Add at least four genuine screenshots captured from the deployed application before submission. Suggested files and labels:
 
-**Main Goals:**
-- Browse Cuban food and drinks.
-- Check prices before ordering.
-- Place pickup orders conveniently.
-- Have orders prepared efficiently.
+1. `screenshots/live-menu.png` — customer menu.
+2. `screenshots/live-place-order.png` — placing a pickup order.
+3. `screenshots/live-kitchen-board.png` — staff kitchen board with status controls.
+4. `screenshots/live-menu-admin.png` — staff menu administration.
 
-**Frustrations:**
-- Waiting in long lines.
-- Asking staff about menu items and prices.
-- Not knowing the progress of an order.
+Also add a screenshot of the PythonAnywhere Web tab showing the Source code and Virtualenv fields, and a phone screenshot of the live site. Do not use concept mockups as evidence of a deployed application.
 
-**Technology Comfort:** High. Uses a smartphone regularly.
+## Run locally
 
-**Quote:** "I want to order my coffee and sandwich before I arrive so I don't have to wait in line."
+1. Clone the repository:
 
-#### Persona 2: Maria Rodriguez
+   ```bash
+   git clone https://github.com/HR-Sayem/egn475-cafe-rahman.git
+   cd egn475-cafe-rahman
+   ```
 
-**Role:** Kitchen staff member.
+2. Create and activate a virtual environment:
 
-**Main Goals:**
-- See incoming orders in one place.
-- Know which orders need preparation.
-- Update order statuses quickly.
-- Avoid missing or mixing up orders.
+   **Windows PowerShell**
+   ```powershell
+   python -m venv .venv
+   .venv\\Scripts\\Activate.ps1
+   ```
 
-**Frustrations:**
-- Managing several orders during busy hours.
-- Confusion about which order came first.
-- Difficulty tracking pending and completed orders.
+   **macOS/Linux**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
 
-**Technology Comfort:** Moderate to high. Comfortable using a computer or tablet.
+3. Install dependencies:
 
-**Quote:** "I need one clear screen that shows what to prepare next and which orders are ready."
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### Must-Have Features
+4. Set a development secret key (use a different random value for a live deployment):
 
-1. Display a menu with categories, item names, and prices.
-2. Allow customers to select menu items and quantities.
-3. Collect the customer's name when placing an order.
-4. Submit customer pickup orders.
-5. Provide user registration and login functionality.
-6. Display incoming orders on a kitchen management board.
-7. Allow kitchen staff to update order statuses.
-8. Display order history, including completed orders and total prices.
-9. Allow staff to manage menu items, including adding, editing, and deleting items.
+   **Windows PowerShell**
+   ```powershell
+   $env:SECRET_KEY = "local-development-only-key"
+   ```
 
-### Out of Scope
+   **macOS/Linux**
+   ```bash
+   export SECRET_KEY="local-development-only-key"
+   ```
 
-The following features are not included in this prototype:
+5. Initialize the database with the sample menu, demo accounts, and sample orders:
 
-1. Online payment or credit card processing.
-2. Home delivery services.
-3. SMS or email order notifications.
-4. Scheduled pickup times.
-5. Loyalty points, rewards, or discount programs.
+   ```bash
+   flask --app app init-db
+   ```
 
-### Technologies Used
+   **Warning:** `init-db` recreates the schema and sample data. It deletes existing data in the configured database. Use it only when you want a fresh prototype database.
 
-- Python
-- Flask
-- SQLite
-- HTML
-- CSS
-- Jinja2 Templates
-- Werkzeug Password Hashing
+6. Run the development server:
 
-### Project Location
+   ```bash
+   flask --app app run --debug
+   ```
 
-Café Calle Ocho – Little Havana, Miami, Florida.
+7. Open `http://127.0.0.1:5000`.
+
+## Demo accounts
+
+These are prototype-only test accounts created by `flask --app app init-db`. They are not real user credentials and must not be reused elsewhere.
+
+| Role | Username | Test password |
+|---|---|---|
+| Customer | john | Customer12345 |
+| Staff | staff | Staff12345 |
+
+Change these passwords or use new test-only credentials before deploying publicly. Do not use personal passwords.
+
+## Deployment on PythonAnywhere
+
+1. Clone this public repository in a PythonAnywhere Bash console.
+2. Create a Python 3.12 virtual environment and install `requirements.txt`.
+3. In the Web tab, select Manual Configuration and set the source directory to the repository directory.
+4. Set the virtualenv path to the PythonAnywhere virtual environment.
+5. In the WSGI file, add the repository to `sys.path`, set `SECRET_KEY` to a long random value stored only on the server, and import `app` as `application`.
+6. Map `/static/` to the repository's `static/` directory.
+7. Run `flask --app app init-db` in the Bash console, then reload the web app.
+
+Keep the real secret key in the server's WSGI file or environment. Never commit it to GitHub.
+
+## Copilot use
+
+Copilot was used during earlier project work for review and development suggestions. For this deployment assignment, record each actual Copilot prompt, its response, whether the suggestion was kept/changed/rejected, and the reason in the Week 8 PDF. Do not list suggested prompts as completed Copilot interactions.
+
+## Deployment log
+
+**Status:** Deployment steps have not yet been completed or verified.
+
+After deployment, record each actual error from the PythonAnywhere error log and how it was fixed. If the deployment runs without errors, write "No errors encountered" only after completing the live checks.
+
+## Known limitations and next steps
+
+- The prototype does not process online payments.
+- Orders are pickup-only; delivery and scheduled pickup are not included.
+- Demo accounts and sample data are for testing, not production use.
+- Before public use, replace demo credentials, set a strong server-only secret, and add production security protections.
+- Test the complete customer and staff workflows from a phone and ask someone outside the class to try the main task.
