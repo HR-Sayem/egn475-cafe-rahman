@@ -113,3 +113,49 @@ def test_logged_out_user_cannot_place_order(client):
 
     assert response.status_code == 302
     assert "/login" in response.location
+    # REGRESSION TEST: Customer names longer than 50 characters are rejected.
+def test_customer_name_over_50_characters_is_rejected(client, login):
+    login()
+
+    response = client.post(
+        "/order/new",
+        data={
+            "customer_name": "A" * 500,
+            "item": "1",
+            "quantity": "1"
+        }
+    )
+
+    assert response.status_code == 400
+
+
+# REGRESSION TEST: Customer names containing only spaces are rejected.
+def test_whitespace_only_customer_name_is_rejected(client, login):
+    login()
+
+    response = client.post(
+        "/order/new",
+        data={
+            "customer_name": "          ",
+            "item": "1",
+            "quantity": "1"
+        }
+    )
+
+    assert response.status_code == 400
+   # REGRESSION TEST: Unavailable menu items cannot be opened directly.
+def test_unavailable_menu_item_cannot_be_opened(client, app):
+    import sqlite3
+
+    connection = sqlite3.connect(app.config["DATABASE"])
+
+    connection.execute(
+        "UPDATE menu_items SET available = 0 WHERE id = 6"
+    )
+
+    connection.commit()
+    connection.close()
+
+    response = client.get("/menu/6")
+
+    assert response.status_code == 404
