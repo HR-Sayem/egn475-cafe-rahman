@@ -230,9 +230,12 @@ def menu():
 
 @app.get("/menu/<int:item_id>")
 def item_detail(item_id):
-
     item = get_db().execute(
-        "SELECT * FROM menu_items WHERE id = ?",
+        """
+        SELECT *
+        FROM menu_items
+        WHERE id = ? AND available = 1
+        """,
         (item_id,)
     ).fetchone()
 
@@ -492,11 +495,9 @@ def delete_menu_item(item_id):
 # --------------------------------------------------
 # PLACE AN ORDER - LOGGED-IN CUSTOMERS
 # --------------------------------------------------
-
 @app.route("/order/new", methods=["GET", "POST"])
 @login_required
 def place_order():
-
     connection = get_db()
 
     items = connection.execute(
@@ -509,7 +510,6 @@ def place_order():
     ).fetchall()
 
     if request.method == "POST":
-
         customer_name = request.form.get("customer_name", "").strip()
         item_value = request.form.get("item", "").strip()
         quantity_value = request.form.get("quantity", "").strip()
@@ -518,23 +518,24 @@ def place_order():
         item_id = None
         quantity = None
 
+        if not customer_name:
+            error = "Customer name is required."
+        elif len(customer_name) > 50:
+            error = "Customer name must be 50 characters or fewer."
+
         try:
             item_id = int(item_value)
-
         except (TypeError, ValueError):
-            error = "Select a valid menu item."
+            error = error or "Select a valid menu item."
 
         try:
             quantity = int(quantity_value)
-
             if quantity < 1 or quantity > 10:
                 error = error or "Quantity must be between 1 and 10."
-
         except (TypeError, ValueError):
             error = error or "Enter a valid quantity."
 
         if error is None:
-
             selected_item = connection.execute(
                 """
                 SELECT id
@@ -548,13 +549,13 @@ def place_order():
                 error = "Select an available menu item."
 
         if error:
-
             return render_template(
                 "order_new.html",
                 items=items,
                 error=error,
                 selected_item=item_id,
-                quantity=quantity_value
+                quantity=quantity_value,
+                customer_name=customer_name
             ), 400
 
         order_cursor = connection.execute(
@@ -562,28 +563,18 @@ def place_order():
             INSERT INTO orders (user_id, customer_name, status)
             VALUES (?, ?, ?)
             """,
-            (
-                g.user["id"],
-                customer_name,
-                "Received"
-            )
+            (g.user["id"], customer_name, "Received")
         )
 
         connection.execute(
             """
-            INSERT INTO order_items
-            (order_id, menu_item_id, quantity)
+            INSERT INTO order_items (order_id, menu_item_id, quantity)
             VALUES (?, ?, ?)
             """,
-            (
-                order_cursor.lastrowid,
-                item_id,
-                quantity
-            )
+            (order_cursor.lastrowid, item_id, quantity)
         )
 
         connection.commit()
-
         flash("Your order has been placed successfully!")
 
         return redirect(url_for("orders"))
@@ -592,10 +583,9 @@ def place_order():
         "order_new.html",
         items=items,
         selected_item=None,
-        quantity=1
+        quantity=1,
+        customer_name=""
     )
-
-
 # --------------------------------------------------
 # KITCHEN BOARD - STAFF ONLY
 # --------------------------------------------------
