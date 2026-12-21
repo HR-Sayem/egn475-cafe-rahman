@@ -54,7 +54,9 @@ The following checks were performed in the deployed browser application:
 
 ## Automated tests
 
-Automated tests have **not yet been rerun against the final Week 8 deployment changes**. An earlier project test run passed 11 tests, but that result should not be presented as a verification of the final deployed version. Run the test suite again before claiming a current passing result.
+On December 21, 2026, the final Week 8 code was tested in the PythonAnywhere Bash console using `pytest -v`.
+
+**Result: 11 passed in 6.28s.** All 11 collected tests passed with no failures.
 
 ## Git release tag
 
@@ -70,6 +72,5 @@ Still to complete, if required by the assignment:
 2. Capture the PythonAnywhere Web tab showing the source directory, Python version, and virtualenv.
 3. Open and test the live site on a phone, then capture a screenshot.
 4. Obtain and record feedback from a person outside the class.
-5. Rerun automated tests after the final deployment changes and record the actual result.
 
-Do not claim phone testing, outside-classmate feedback, or a current passing automated test run until those activities have actually been completed.
+Do not claim phone testing or outside-classmate feedback until those activities have actually been completed.
