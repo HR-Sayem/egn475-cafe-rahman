@@ -4,9 +4,9 @@ A Flask and SQLite pickup-order prototype for a small Cuban café in Little Hava
 
 ## Live application
 
-**PythonAnywhere URL:** TO BE ADDED AFTER DEPLOYMENT
+**PythonAnywhere URL:** https://sayem24.pythonanywhere.com/
 
-The application has not yet been confirmed live. Add the exact public URL after creating and testing the PythonAnywhere web app.
+The deployed application was opened and its customer, kitchen, and menu-administration workflows were tested on December 21, 2026. See [DEPLOYMENT_LOG.md](DEPLOYMENT_LOG.md) for the deployment configuration, database initialization fix, and live checks.
 
 ## Project option and target users
 
@@ -27,14 +27,14 @@ The application has not yet been confirmed live. Add the exact public URL after 
 
 ## Screenshots
 
-Add at least four genuine screenshots captured from the deployed application before submission. Suggested files and labels:
+Live browser screenshots were captured during deployment checks. Add the image files to this folder before submission. Suggested filenames and labels:
 
 1. `screenshots/live-menu.png` — customer menu.
 2. `screenshots/live-place-order.png` — placing a pickup order.
 3. `screenshots/live-kitchen-board.png` — staff kitchen board with status controls.
 4. `screenshots/live-menu-admin.png` — staff menu administration.
 
-Also add a screenshot of the PythonAnywhere Web tab showing the Source code and Virtualenv fields, and a phone screenshot of the live site. Do not use concept mockups as evidence of a deployed application.
+Also add a screenshot of the PythonAnywhere Web tab showing the Source code and Virtualenv fields, and a phone screenshot of the live site. Do not use concept mockups as evidence of a deployed application. See [DEPLOYMENT_LOG.md](DEPLOYMENT_LOG.md) for the checks completed and evidence still outstanding.
 
 ## Run locally
 
@@ -122,9 +122,9 @@ Copilot was used during earlier project work for review and development suggesti
 
 ## Deployment log
 
-**Status:** Deployment steps have not yet been completed or verified.
+**Status:** Deployed and live checks completed on December 21, 2026.
 
-After deployment, record each actual error from the PythonAnywhere error log and how it was fixed. If the deployment runs without errors, write "No errors encountered" only after completing the live checks.
+The initial `/menu` request failed because the server database had not been initialized. The issue was resolved by running `flask --app app init-db` in the PythonAnywhere virtual environment. The full issue and resolution are documented in [DEPLOYMENT_LOG.md](DEPLOYMENT_LOG.md).
 
 ## Known limitations and next steps
 
