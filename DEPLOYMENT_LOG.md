@@ -54,24 +54,22 @@ The following checks were performed in the deployed browser application:
 
 ## Automated tests
 
-The PythonAnywhere Bash console screenshot shows:
+Automated tests have **not yet been rerun against the final Week 8 deployment changes**. An earlier project test run passed 11 tests, but that result should not be presented as a verification of the final deployed version. Run the test suite again before claiming a current passing result.
 
-```
-11 passed in 6.11s
-```
+## Git release tag
 
-This is the test result captured during the deployment setup session.
+The annotated Git tag `v1.0` was pushed successfully to the GitHub repository. The Bash console confirmed the remote reference `refs/tags/v1.0`.
 
-## Evidence still to add
+## Evidence and remaining checks
 
-The browser screenshots were captured during the live checks, but should be added to the repository's `screenshots/` directory before final submission. Recommended evidence:
+Screenshots of the live browser checks were shared in the project conversation. They have **not yet been confirmed as committed files** in the repository's `screenshots/` directory.
 
-1. Live home page and menu.
-2. Customer order form and successful order history.
-3. Kitchen board and order status progression.
-4. Add, edit, and delete menu item results.
-5. PythonAnywhere Web tab showing source directory, Python version, and virtualenv.
-6. Live site opened on a phone.
-7. Feedback from a person outside the class, if required by the assignment.
+Still to complete, if required by the assignment:
 
-Do not claim phone testing or outside-classmate feedback until those activities have actually been completed.
+1. Add the actual live screenshots to the repository's `screenshots/` directory.
+2. Capture the PythonAnywhere Web tab showing the source directory, Python version, and virtualenv.
+3. Open and test the live site on a phone, then capture a screenshot.
+4. Obtain and record feedback from a person outside the class.
+5. Rerun automated tests after the final deployment changes and record the actual result.
+
+Do not claim phone testing, outside-classmate feedback, or a current passing automated test run until those activities have actually been completed.
