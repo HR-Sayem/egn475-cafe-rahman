@@ -62,15 +62,27 @@ On December 21, 2026, the final Week 8 code was tested in the PythonAnywhere Bas
 
 The annotated Git tag `v1.0` was pushed successfully to the GitHub repository. The Bash console confirmed the remote reference `refs/tags/v1.0`.
 
-## Evidence and remaining checks
+## Evidence committed to GitHub
 
-Screenshots of the live browser checks were shared in the project conversation. They have **not yet been confirmed as committed files** in the repository's `screenshots/` directory.
+Screenshots of the deployed application and deployment configuration have now been uploaded and committed to the repository's `screenshots/` directory.
 
-Still to complete, if required by the assignment:
+The committed evidence includes:
 
-1. Add the actual live screenshots to the repository's `screenshots/` directory.
-2. Capture the PythonAnywhere Web tab showing the source directory, Python version, and virtualenv.
-3. Open and test the live site on a phone, then capture a screenshot.
-4. Obtain and record feedback from a person outside the class.
+- Desktop home page.
+- Mobile home page.
+- Menu page.
+- Customer order page.
+- Order confirmation.
+- Order history.
+- Kitchen board.
+- Kitchen order status showing Ready.
+- Add menu item page.
+- PythonAnywhere Web configuration page.
 
-Do not claim phone testing or outside-classmate feedback until those activities have actually been completed.
+These files are available in the [screenshots directory](https://github.com/HR-Sayem/egn475-cafe-rahman/tree/main/screenshots).
+
+## Remaining checks
+
+1. Obtain and record genuine feedback from a person outside the class, if required by the assignment.
+
+Do not claim outside-class feedback until it has actually been received.
