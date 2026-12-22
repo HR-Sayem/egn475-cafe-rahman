@@ -25,16 +25,22 @@ The deployed application was opened and its customer, kitchen, and menu-administ
 - Staff-only menu administration: add, edit, and remove items.
 - SQLite persistence and password hashing.
 
-## Screenshots
+## Deployment screenshots
 
-Live browser screenshots were captured during deployment checks. Add the image files to this folder before submission. Suggested filenames and labels:
+The following live-application screenshots are committed in the repository's `screenshots/` directory:
 
-1. `screenshots/live-menu.png` — customer menu.
-2. `screenshots/live-place-order.png` — placing a pickup order.
-3. `screenshots/live-kitchen-board.png` — staff kitchen board with status controls.
-4. `screenshots/live-menu-admin.png` — staff menu administration.
+| Screenshot | What it documents |
+|---|---|
+| [home-page.png](screenshots/home-page.png) | Deployed Café Calle Ocho home page |
+| [menu-page.png](screenshots/menu-page.png) | Menu and categories |
+| [order-page.png](screenshots/order-page.png) | Customer pickup-order form |
+| [orders-page.png](screenshots/orders-page.png) | Order history |
+| [kitchen-page.png](screenshots/kitchen-page.png) | Staff kitchen board |
+| [add-menu-item.png](screenshots/add-menu-item.png) | Staff menu-item administration |
 
-Also add a screenshot of the PythonAnywhere Web tab showing the Source code and Virtualenv fields, and a phone screenshot of the live site. Do not use concept mockups as evidence of a deployed application. See [DEPLOYMENT_LOG.md](DEPLOYMENT_LOG.md) for the checks completed and evidence still outstanding.
+Additional earlier project screenshots are stored in the existing `screenshots/ss/` and `screenshots/screenshots/` folders. The deployment screenshots above are separate from those earlier development screenshots.
+
+Still to add if required by the assignment: a screenshot of the PythonAnywhere Web tab showing the source directory and virtualenv, a phone screenshot of the live site, and documented feedback from someone outside the class. Do not treat these as completed until captured or collected.
 
 ## Run locally
 
